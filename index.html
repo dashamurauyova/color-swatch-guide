@@ -206,10 +206,70 @@
     <p class="sub">Theme editor &rarr; Theme settings &rarr; Sibling swatches.</p>
     <table>
       <tr><th>Show sibling color swatches</th><td>The master switch. Off removes the feature and the theme goes back to how it was. If the store moves to a linking app, turn this off and the app on.</td></tr>
-      <tr><th>Swatch look</th><td><b>Product photo</b> (the starting choice) gives every swatch a crop of that product's photo. <b>Custom color or picture</b> uses a hex color or picture set on the color, and the product photo for any color without one.</td></tr>
+      <tr><th>Swatch look</th><td><b>Product photo</b> (the starting choice) gives every swatch a crop of that product's photo and needs no setup. <b>Custom color or picture</b> uses, in order: a picture on the color, a picture in Files named after the color, the hex on the color, a plain dot for a simple name like Grey or Navy, and then the product photo.</td></tr>
       <tr><th>Text labels</th><td>The words read out to screen readers: "Colors for", "Selected", "Showing" and the message if a color fails to load.</td></tr>
     </table>
-    <p class="src" style="margin-top:10px">To set a custom look for one color, open Content &rarr; Metaobjects &rarr; Color and add a hex or a picture. Or upload a picture to Content &rarr; Files named after the color, like <code>navy.png</code>.</p>
+    <h3>Swatches and the color filter</h3>
+    <p>The Color filter in the collection sidebar is separate from these swatches. It takes its colors from a picture in <b>Content &rarr; Files</b> named after the color, like <code>white-green.png</code>, or from the color's name (Grey, Navy). If neither works, it shows an empty circle.</p>
+    <table>
+      <tr><th>Swatch look</th><th>What it means for the filter</th></tr>
+      <tr><th>Product photo</th><td>The swatches use product photos, so they can look different from the filter's circles. This is normal.</td></tr>
+      <tr><th>Custom color or picture</th><td>The swatches use the same Files picture as the filter, so both match.</td></tr>
+    </table>
+    <div class="note"><b>To make the filter and the swatches match:</b> upload a square picture (at least 100 by 100 px) to Content &rarr; Files, name it after the color in lowercase with hyphens as a PNG ("White / Green" becomes <code>white-green.png</code>), and set Swatch look to Custom color or picture.</div>
+    <p class="src">Colors have their own entries under Content &rarr; Metaobjects &rarr; Color. The swatches read them. The filter does not.</p>
+  </section>
+
+  <section>
+    <h2>Update colors</h2>
+    <p class="sub">Each color has one shared entry. Editing it changes every product that uses the color.</p>
+
+    <table>
+      <tr><th>To change</th><th>Edit</th></tr>
+      <tr><th>The dot for a color, everywhere</th><td>The color's entry: Content &rarr; Metaobjects &rarr; Color</td></tr>
+      <tr><th>The filter's picture</th><td>A file in Content &rarr; Files</td></tr>
+      <tr><th>One product's color</th><td>The product's Color option</td></tr>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3>Change a color's hex</h3>
+        <ol>
+          <li>Open <b>Content &rarr; Metaobjects &rarr; Color</b>.</li>
+          <li>Open the color, for example Hydrangea.</li>
+          <li>Change <b>Color</b> to the new hex.</li>
+          <li>Save. Allow a minute for the storefront to refresh.</li>
+        </ol>
+        <p class="src">A picture in Files with the same name wins over the hex.</p>
+      </div>
+      <div>
+        <h3>Use a picture on a color</h3>
+        <ol>
+          <li>Open the color's entry.</li>
+          <li>Upload a square image (at least 100 by 100 px) in <b>Image</b>.</li>
+          <li>Save.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Replace a Files picture</h3>
+        <ol>
+          <li>Open <b>Content &rarr; Files</b>.</li>
+          <li>Delete the old file.</li>
+          <li>Upload the new one with the exact same name, like <code>island-reef.png</code>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Add a new color</h3>
+        <ol>
+          <li>In Color, press <b>Add entry</b>.</li>
+          <li>Fill in the name, base color and hex. Save.</li>
+          <li>On the product, pick it in the <b>Color</b> option.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="note"><b>Changing one product only?</b> Do not edit the shared entry. Create a new entry, such as "Hydrangea Light", and pick it on that product.</div>
+    <p class="src">Check the result on a collection page. In Product photo mode the swatches always show the photo, so a new hex will not appear there.</p>
   </section>
 
   <section>
