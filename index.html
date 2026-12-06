@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Color Swatches Guide</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F6EFD8; --surface: #FFFFFF; --surface-alt: #F1EBDB;
+    --ink: #1B2A28; --muted: #55655F;
+    --accent: #2D5C5C; --accent-strong: #10302B;
+    --row: rgba(45,92,92,.22); --warn: #FBEEE2; --warn-line: #B4532A;
+    --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header.masthead { padding: 48px 0 26px; background: linear-gradient(180deg, var(--surface-alt), var(--bg)); }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  h1 { font-family:var(--font-display); font-size:clamp(26px,4vw,36px); line-height:1.1; margin:0 0 10px; }
+  .lead { font-size:17px; color:var(--muted); max-width:62ch; margin:0; }
+  button.pdf { font:inherit; font-weight:600; background:var(--accent-strong); color:#fff; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; }
+  button.pdf:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  main { padding: 8px 0 72px; }
+  section { background:var(--surface); border:1px solid var(--accent); border-radius:14px; padding:26px 28px; margin-bottom:24px; }
+  h2 { font-family:var(--font-display); font-size:24px; margin:0 0 6px; }
+  h3 { font-size:16.5px; margin:22px 0 6px; }
+  p { margin:0 0 10px; }
+  .sub { color:var(--muted); margin-bottom:16px; }
+  .glance { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+  .glance div { background:var(--surface); border:1px solid var(--accent); border-radius:12px; padding:14px 16px; }
+  .glance b { display:block; font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:6px; }
+  .glance span { font-size:14.5px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--row); vertical-align:top; }
+  tr:last-child th, tr:last-child td { border-bottom:none; }
+  th { font-family:var(--font-mono); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); width:30%; }
+  ol, ul { margin:0 0 10px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  .note { background:var(--warn); border-left:5px solid var(--warn-line); padding:12px 16px; border-radius:6px; margin:16px 0; font-size:15px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .mock { border:1px dashed var(--accent); border-radius:10px; padding:14px; background:var(--surface-alt); font-size:14px; }
+  .mock .label { font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:10px; display:block; }
+  .flow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .arrow { font-weight:700; color:var(--accent); font-size:13px; text-align:center; }
+  .card { width:120px; font-size:13px; text-align:center; }
+  .card .img { height:92px; border-radius:6px; margin-bottom:6px; border:3px solid var(--accent-strong); }
+  .sws { display:flex; gap:6px; justify-content:center; margin-top:6px; }
+  .sw { position:relative; display:inline-block; width:26px; height:26px; border-radius:50%; border:1px solid var(--accent); padding:3px; }
+  .sw i { display:block; width:100%; height:100%; border-radius:50%; }
+  .sw.cur { padding:1px; border:3px double var(--accent); }
+  .sw.cur i { }
+  .sw.out { border-style:dashed; }
+  .sw.out::after { content:""; position:absolute; inset:0; border-radius:50%; background:
+      linear-gradient(to top right, transparent calc(50% - 1px), var(--accent) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(to top right, transparent calc(50% - 3px), #fff calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)); }
+  .sw.big { width:38px; height:38px; }
+  .legend { display:flex; gap:22px; flex-wrap:wrap; align-items:center; margin:10px 0 4px; font-size:14px; }
+  .legend span { display:inline-flex; align-items:center; gap:8px; }
+  .pop { width:100%; max-width:300px; background:#fff; border:2px solid var(--accent-strong); border-radius:10px; padding:12px; font-size:13px; }
+  .pop .bar { display:flex; justify-content:space-between; font-weight:700; margin-bottom:8px; }
+  .pop .row { display:flex; gap:12px; }
+  .pop .img { width:84px; height:84px; border-radius:6px; flex:0 0 auto; }
+  .entry .row { display:flex; gap:8px; padding:6px 0; border-bottom:1px solid var(--row); }
+  .entry .row:last-child { border-bottom:none; }
+  .entry .k { width:34%; color:var(--muted); }
+  .src { font-size:13px; color:var(--muted); }
+  footer { color:var(--muted); font-size:13px; padding:0 0 40px; }
+  @media (max-width:760px) { .glance { grid-template-columns:1fr 1fr; } .grid2 { grid-template-columns:1fr; } section { padding:20px 16px; } }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    html, body { background:#fff !important; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .no-print { display:none !important; }
+    header.masthead { padding:0 0 10px; background:none; }
+    .glance div, .mock, .note, tr, .pop { break-inside:avoid; page-break-inside:avoid; }
+    section { margin-bottom:14px; padding:16px 18px; }
+    h2, h3 { break-after:avoid; }
+    .wrap { max-width:none; padding:0; }
+    main { padding:0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Color swatches: how they work</h1>
+        <p class="lead">Each color of a style is its own product. Swatches link them, so shoppers can move between colors without searching.</p>
+      </div>
+      <button class="pdf no-print" type="button" onclick="window.print()">Save as PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="glance" aria-label="At a glance">
+    <div><b>Shoppers</b><span>Press a swatch to see another color.</span></div>
+    <div><b>Store team</b><span>One job per new color: add it to its style's group.</span></div>
+    <div><b>Settings</b><span>One switch turns it all off.</span></div>
+    <div><b>Accessibility</b><span>Keyboard, screen reader and contrast are built in.</span></div>
+  </div>
+
+  <section>
+    <h2>What shoppers see</h2>
+    <p class="sub">The same swatches appear on collection pages, search results, Recently viewed, the product page and quick view.</p>
+
+    <div class="legend" aria-label="Swatch states">
+      <span><i class="sw cur"><i style="background:#3b6fb6"></i></i> Selected color</span>
+      <span><i class="sw"><i style="background:#e79ab0"></i></i> Other color</span>
+      <span><i class="sw out"><i style="background:#f1d15a"></i></i> Sold out</span>
+    </div>
+    <p class="src">A sold-out swatch has a dashed ring and a diagonal line, and screen readers say "Sold Out".</p>
+
+    <h3>Collection pages, search results and Recently viewed</h3>
+    <p>Pressing a swatch swaps the card to that color. The page stays where it is.</p>
+    <div class="mock" aria-label="Mockup of a card changing color">
+      <span class="label">Mockup · pressing Pink</span>
+      <div class="flow">
+        <div class="card"><div class="img" style="background:#9db8dd"></div>Classic T-shirt, Blue
+          <div class="sws"><i class="sw cur"><i style="background:#3b6fb6"></i></i><i class="sw"><i style="background:#e79ab0"></i></i><i class="sw"><i style="background:#f1d15a"></i></i></div></div>
+        <div class="arrow">press Pink<br>&rarr;</div>
+        <div class="card"><div class="img" style="background:#f2c4d0"></div>Classic T-shirt, Pink
+          <div class="sws"><i class="sw"><i style="background:#3b6fb6"></i></i><i class="sw cur"><i style="background:#e79ab0"></i></i><i class="sw"><i style="background:#f1d15a"></i></i></div></div>
+      </div>
+    </div>
+
+    <h3>Product page</h3>
+    <p>The color name is written out, like "Color: Blue". Pressing another swatch opens that color's page. The chosen size and width carry across.</p>
+
+    <h3>Quick view</h3>
+    <p>The pop-up stays open. Pressing a swatch changes its contents to the new color, and the size carries across.</p>
+    <div class="mock" aria-label="Mockup of quick view">
+      <span class="label">Mockup · quick view</span>
+      <div class="pop">
+        <div class="bar"><span>Classic T-shirt, Blue</span><span aria-hidden="true">&times;</span></div>
+        <div class="row">
+          <div class="img" style="background:#9db8dd"></div>
+          <div>Color: <b>Blue</b>
+            <div class="sws" style="justify-content:flex-start"><i class="sw big cur"><i style="background:#3b6fb6"></i></i><i class="sw big"><i style="background:#e79ab0"></i></i><i class="sw big"><i style="background:#f1d15a"></i></i></div>
+            <div style="margin-top:8px">Size: M</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the store team does</h2>
+    <p class="sub">The links come from a Product group. Each style has one.</p>
+
+    <div class="grid2">
+      <div>
+        <h3>Add a new color to a style</h3>
+        <ol>
+          <li>Create the product as usual, named like the others.</li>
+          <li>Give it a <b>Color</b> option with one value.</li>
+          <li>Set it to <b>Active</b>.</li>
+          <li>Open <b>Content &rarr; Metaobjects &rarr; Product group</b> and the style's entry.</li>
+          <li>Add the product to <b>Products</b>. Save.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Add a new style</h3>
+        <ol>
+          <li>Create the color products as above.</li>
+          <li>Go to <b>Content &rarr; Metaobjects &rarr; Product group &rarr; Add entry</b>.</li>
+          <li>Name it after the style.</li>
+          <li>Add every color of the style to <b>Products</b>. Save.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="mock entry" aria-label="Mockup of a Product group entry" style="max-width:420px">
+      <span class="label">Mockup · a Product group entry</span>
+      <div class="row"><span class="k">Name</span><span>Classic T-shirt</span></div>
+      <div class="row"><span class="k">Products</span><span>Classic T-shirt, Blue<br>Classic T-shirt, Pink<br>Classic T-shirt, Yellow</span></div>
+    </div>
+
+    <div class="note"><b>Step 5 is the one people forget.</b> A color left out of the group gets no swatches, and the other colors do not show it.</div>
+
+    <h3>Remove a color</h3>
+    <p>Take the product out of the group's <b>Products</b>. Or set the product to <b>Draft</b> or <b>Archived</b>, and it drops out by itself. A product set to <b>Unlisted</b> still shows, so remove it from the group.</p>
+  </section>
+
+  <section>
+    <h2>If swatches do not show</h2>
+    <table>
+      <tr><th>Check</th><th>Fix</th></tr>
+      <tr><th>Is the product in a group?</th><td>Add it to the style's Product group.</td></tr>
+      <tr><th>Does the group have two or more products?</th><td>With one product, no swatches show. Add the missing colors.</td></tr>
+      <tr><th>Is the product Active?</th><td>Draft and archived products never show.</td></tr>
+      <tr><th>Is the setting on?</th><td>Theme editor &rarr; Theme settings &rarr; Sibling swatches &rarr; Show sibling color swatches.</td></tr>
+      <tr><th>Is the product in two groups?</th><td>The theme uses the first it finds. Keep each product in one group.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <p class="sub">Theme editor &rarr; Theme settings &rarr; Sibling swatches.</p>
+    <table>
+      <tr><th>Show sibling color swatches</th><td>The master switch. Off removes the feature and the theme goes back to how it was. If the store moves to a linking app, turn this off and the app on.</td></tr>
+      <tr><th>Swatch look</th><td><b>Product photo</b> (the starting choice) gives every swatch a crop of that product's photo. <b>Custom color or picture</b> uses a hex color or picture set on the color, and the product photo for any color without one.</td></tr>
+      <tr><th>Text labels</th><td>The words read out to screen readers: "Colors for", "Selected", "Showing" and the message if a color fails to load.</td></tr>
+    </table>
+    <p class="src" style="margin-top:10px">To set a custom look for one color, open Content &rarr; Metaobjects &rarr; Color and add a hex or a picture. Or upload a picture to Content &rarr; Files named after the color, like <code>navy.png</code>.</p>
+  </section>
+
+  <section>
+    <h2>Built for accessibility</h2>
+    <ul>
+      <li><b>Keyboard.</b> Every swatch can be reached with Tab and shows a visible ring.</li>
+      <li><b>Screen readers.</b> Each row is a list named "Colors for" the style. Each swatch is named after its product. Sold-out colors say "Sold Out". A color change is announced.</li>
+      <li><b>Never color alone.</b> The selected color has a double ring. A sold-out color has a dashed ring and a diagonal line.</li>
+      <li><b>Size and contrast.</b> Swatches are 30 px on cards and 44 px on the product page. The ring contrast is above 6 to 1.</li>
+      <li><b>Motion.</b> Swaps do not fade or slide.</li>
+    </ul>
+    <p>An automated scan against WCAG 2.2 AA rules found no issues in the swatches on collection pages, product pages, quick view and Recently viewed. Screen reader and phone checks are part of the sign-off before launch.</p>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul>
+      <li>The search box dropdown does not show swatches.</li>
+      <li>Each color stays its own page, so titles and descriptions should differ to avoid duplicate pages in search.</li>
+      <li>Changes to copy, price or the size chart are made on each color's product.</li>
+      <li>After a swap on a collection page, the same color can appear twice on the page.</li>
+      <li>The theme reads up to 50 groups.</li>
+    </ul>
+  </section>
+
+  <footer class="no-print">To keep a copy, press <b>Save as PDF</b>, print the page (Cmd or Ctrl + P) and choose "Save as PDF", or <a href="color-swatches-guide.pdf">download the PDF</a>.</footer>
+</main>
+
+</body>
+</html>
