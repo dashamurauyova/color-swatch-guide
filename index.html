@@ -27,6 +27,10 @@
   button.pdf { font:inherit; font-weight:600; background:var(--accent-strong); color:#fff; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; }
   button.pdf:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
   main { padding: 8px 0 72px; }
+  .summary { background:var(--surface-alt); border:1px solid var(--accent); border-left:6px solid var(--accent); border-radius:14px; padding:22px 28px; margin-bottom:24px; }
+  .summary h2 { font-size:22px; }
+  .summary ul { margin:8px 0 0; }
+  .summary li { margin-bottom:6px; }
   section { background:var(--surface); border:1px solid var(--accent); border-radius:14px; padding:26px 28px; margin-bottom:24px; }
   h2 { font-family:var(--font-display); font-size:26px; margin:0 0 8px; }
   h3 { font-size:17px; margin:28px 0 8px; }
@@ -70,6 +74,7 @@
     figure, tr, .state, li { break-inside:avoid; page-break-inside:avoid; }
     figure img { max-height:88mm; width:auto; max-width:100%; }
     section { margin-bottom:14px; padding:16px 18px; }
+    .summary { margin-bottom:14px; padding:14px 18px; break-inside:avoid; }
     h2, h3 { break-after:avoid; }
     .wrap { max-width:none; padding:0; }
     main { padding:0; }
@@ -92,6 +97,17 @@
 </header>
 
 <main class="wrap">
+
+  <div class="summary">
+    <h2>How it works</h2>
+    <ul>
+      <li>Each color is its own product.</li>
+      <li>The products that are colors of the same item are listed in one Product group, such as Mojo.</li>
+      <li>The theme shows a swatch for each product in the group, on product cards, the product page and quick view.</li>
+      <li>On cards and in quick view, pressing a swatch swaps the content to that color. On the product page, it opens that color's product page.</li>
+      <li>One switch in the theme settings turns the swatches on or off.</li>
+    </ul>
+  </div>
 
   <section>
     <h2>Where swatches appear</h2>
