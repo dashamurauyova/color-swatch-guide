@@ -75,7 +75,7 @@
     <div class="top">
       <div>
         <h1>Color swatches guide</h1>
-        <p class="lead">Each color of a style is its own product. Swatches link them.</p>
+        <p class="lead">Each color is its own product. Swatches link them.</p>
       </div>
       <button class="pdf no-print" type="button" onclick="window.print()">Save as PDF</button>
     </div>
@@ -101,7 +101,7 @@
     <figcaption>Collection page</figcaption>
     </figure>
     <figure>
-      <img src="img/recently-viewed.png" alt="Recently viewed row with product cards. Cards that belong to a style show swatches.">
+      <img src="img/recently-viewed.png" alt="Recently viewed row with product cards. Cards that belong to a group show swatches.">
     <figcaption>Recently viewed</figcaption>
     </figure>
 
@@ -136,26 +136,30 @@
 
   <section>
     <h2>Admins</h2>
-    <p class="sub">Swatches are built from Product groups. A Product group lists all the colors of one style, such as Mojo.</p>
+    <p class="sub">Swatches are built from Product groups. A Product group lists every color of one item, such as Mojo, so the theme knows which products to link.</p>
 
-    <h3>How to add a new color to a style</h3>
+    <h3>How to add a new color to a group</h3>
     <ol>
       <li>Create the product as usual, named like the others. Give it a <b>Color</b> option with one value, like "Grey".
         <figure><img src="img/admin-product-options.png" alt="Variants section of a product with Color, Width and Size options."></figure></li>
       <li>Under <b>Category metafields</b>, pick the color in <b>Color</b>.
         <figure><img src="img/admin-product-color.png" alt="Category metafields with Color set to Grey."></figure></li>
       <li>Set the product to <b>Active</b>.</li>
-      <li>Open <b>Content → Metaobjects → Product group</b>, then the style's entry.
-        <figure><img src="img/admin-group-list.png" alt="List of Product group entries, one per style."></figure></li>
+      <li>In the admin menu, open <b>Content</b>, then <b>Metaobjects</b>.
+        <figure><img class="narrow" src="img/admin-menu.png" alt="Admin menu with Content open and Metaobjects highlighted."></figure></li>
+      <li>Open <b>Product group</b>.
+        <figure><img class="narrow" src="img/admin-definitions.png" alt="List of metaobject definitions with Product group at the top."></figure></li>
+      <li>Open the group for the item, such as Mojo.
+        <figure><img src="img/admin-group-list.png" alt="List of Product group entries, one per item."></figure></li>
       <li>Add the product to <b>Products</b>, then save.
         <figure><img src="img/admin-group-entry.png" alt="A Product group entry named Mojo listing three products."></figure></li>
     </ol>
 
-    <h3>How to add a new style</h3>
+    <h3>How to add a new group</h3>
     <ol>
       <li>Create the color products, as in steps 1 to 3 above.</li>
-      <li>Go to <b>Content → Metaobjects → Product group</b> and press <b>Add entry</b>.</li>
-      <li>Name it after the style, add every color to <b>Products</b>, then save.</li>
+      <li>Open <b>Product group</b> as in steps 4 and 5 above, and press <b>Add entry</b>.</li>
+      <li>Name it after the item, such as Mojo, add every color to <b>Products</b>, then save.</li>
     </ol>
 
     <h3>How to remove a color</h3>
@@ -209,7 +213,7 @@
     <h3>How to fix swatches that do not show</h3>
     <table>
       <tr><th>Check</th><th>Fix</th></tr>
-      <tr><th>Is the product in a group?</th><td>Add it to the style's Product group.</td></tr>
+      <tr><th>Is the product in a group?</th><td>Add it to its Product group.</td></tr>
       <tr><th>Does the group have two or more products?</th><td>With one product, no swatches show. Add the missing colors.</td></tr>
       <tr><th>Is the product Active?</th><td>Draft and archived products never show.</td></tr>
       <tr><th>Is the setting on?</th><td>Theme editor → Theme settings → Sibling swatches → Show sibling color swatches.</td></tr>
