@@ -47,8 +47,10 @@
   .state { display:flex; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--row); }
   .state:last-child { border-bottom:none; }
   .state img { width:84px; height:84px; flex:0 0 auto; border:1px solid var(--row); border-radius:8px; background:var(--surface-alt); object-fit:none; }
+  .state.wide img { width:230px; height:auto; object-fit:contain; background:none; }
   .state p { margin:0; }
   .state b { display:block; }
+  .note { background:var(--surface-alt); border-left:5px solid var(--accent); padding:12px 16px; border-radius:6px; margin:16px 0; font-size:15px; }
   code { font-family:var(--font-mono); font-size:.92em; background:var(--surface-alt); padding:1px 5px; border-radius:4px; }
   a { color:var(--accent); }
   footer { color:var(--muted); font-size:13px; padding:0 0 40px; }
@@ -204,11 +206,7 @@
       <li>On the product, pick it under <b>Category metafields → Color</b>.</li>
     </ol>
 
-    <h3>How to change the color of one product only</h3>
-    <p>The shared entry stays as it is. A new entry is created, such as "Hydrangea Light", and picked on that product.</p>
-
-    <h3>How to check the result</h3>
-    <p>Open a collection page that shows the product. In <b>Custom color or picture</b> mode the swatch matches the new color. In <b>Product photo</b> mode swatches always show the photo, so a new hex does not appear there.</p>
+    <div class="note">A product that is not in a group, or is the only product in its group, shows no swatches on its product card.</div>
 
     <h3>How to fix swatches that do not show</h3>
     <table>
@@ -225,23 +223,21 @@
     <h2>Settings</h2>
     <p class="sub">Theme editor → Theme settings → Sibling swatches.</p>
     <figure>
-      <img class="narrow" src="img/admin-settings.png" alt="Sibling swatches settings with the Show sibling color swatches switch and the Swatch look menu.">
+      <img class="narrow" style="max-width:300px" src="img/admin-settings.png" alt="Sibling swatches settings with the Show sibling color swatches switch and the Swatch look menu.">
     </figure>
 
     <h3>Show sibling color swatches</h3>
-    <p>The master switch. Off removes the feature and the theme goes back to how it was before. If the store moves to a linking app later, this is turned off and the app is turned on.</p>
+    <p>The master switch. Off removes the feature and the theme goes back to how it was before.</p>
 
     <h3>Swatch look</h3>
-    <p><b>Product photo</b> gives every swatch a crop of that product's photo. It needs no setup, and it is the starting choice.</p>
-    <p><b>Custom color or picture</b> picks the first of these that exists: a picture on the color's entry, a picture in Files named after the color, the hex on the color's entry, a plain dot for a simple name like Grey or Navy, and then the product photo.</p>
-    <div class="pair">
-      <figure><img src="img/look-photo.png" alt="Three swatches showing crops of product photos."></figure>
-      <figure><img src="img/look-custom.png" alt="Three swatches showing a blue dot, a grey dot and a white and green picture."></figure>
+    <div class="state wide">
+      <img src="img/look-photo.png" alt="Three swatches showing crops of product photos.">
+      <p><b>Product photo</b>Every swatch is a crop of that product's photo. It needs no setup, and it is the starting choice.</p>
     </div>
-
-    <h3>Swatches and the color filter</h3>
-    <p>The Color filter in the collection sidebar is separate from these swatches. It takes its colors from a picture in <b>Content → Files</b> named after the color, like <code>white-green.png</code>, or from the color's name. If neither works, it shows an empty circle.</p>
-    <p>In <b>Product photo</b> mode the swatches can look different from the filter's circles. This is normal. To make both match, a square picture (at least 100 by 100 px) is uploaded to Files under the color's name, and Swatch look is set to Custom color or picture.</p>
+    <div class="state wide">
+      <img src="img/look-custom.png" alt="Three swatches showing a blue dot, a grey dot and a white and green picture.">
+      <p><b>Custom color or picture</b>The first of these that exists is used: a picture on the color's entry, a picture in Files named after the color, the hex on the color's entry, a plain dot for a simple name like Grey or Navy, and then the product photo.</p>
+    </div>
 
     <h3>How to change the wording read to screen readers</h3>
     <p>Four short texts are read out or shown by the swatches. They live in the theme's content, not in the settings. Open the three dots in the theme editor and choose <b>Edit default theme content</b>, then the <b>Sibling swatches</b> tab.</p>
