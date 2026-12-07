@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Color Swatches Guide</title>
+<title>Color swatches guide</title>
 <style>
   :root {
     color-scheme: light;
     --bg: #F6EFD8; --surface: #FFFFFF; --surface-alt: #F1EBDB;
     --ink: #1B2A28; --muted: #55655F;
     --accent: #2D5C5C; --accent-strong: #10302B;
-    --row: rgba(45,92,92,.22); --warn: #FBEEE2; --warn-line: #B4532A;
+    --row: rgba(45,92,92,.22);
     --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
     --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -27,57 +27,38 @@
   button.pdf:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
   main { padding: 8px 0 72px; }
   section { background:var(--surface); border:1px solid var(--accent); border-radius:14px; padding:26px 28px; margin-bottom:24px; }
-  h2 { font-family:var(--font-display); font-size:24px; margin:0 0 6px; }
-  h3 { font-size:16.5px; margin:22px 0 6px; }
+  h2 { font-family:var(--font-display); font-size:26px; margin:0 0 8px; }
+  h3 { font-size:17px; margin:28px 0 8px; }
   p { margin:0 0 10px; }
-  .sub { color:var(--muted); margin-bottom:16px; }
-  .glance { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
-  .glance div { background:var(--surface); border:1px solid var(--accent); border-radius:12px; padding:14px 16px; }
-  .glance b { display:block; font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:6px; }
-  .glance span { font-size:14.5px; }
-  table { width:100%; border-collapse:collapse; font-size:15px; }
+  .sub { color:var(--muted); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin:10px 0; }
   th, td { text-align:left; padding:11px 10px; border-bottom:1px solid var(--row); vertical-align:top; }
   tr:last-child th, tr:last-child td { border-bottom:none; }
-  th { font-family:var(--font-mono); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); width:30%; }
+  th { font-family:var(--font-mono); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); width:32%; }
   ol, ul { margin:0 0 10px; padding-left:22px; }
-  li { margin-bottom:6px; }
-  .note { background:var(--warn); border-left:5px solid var(--warn-line); padding:12px 16px; border-radius:6px; margin:16px 0; font-size:15px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  .mock { border:1px dashed var(--accent); border-radius:10px; padding:14px; background:var(--surface-alt); font-size:14px; }
-  .mock .label { font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:10px; display:block; }
-  .flow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-  .arrow { font-weight:700; color:var(--accent); font-size:13px; text-align:center; }
-  .card { width:120px; font-size:13px; text-align:center; }
-  .card .img { height:92px; border-radius:6px; margin-bottom:6px; border:3px solid var(--accent-strong); }
-  .sws { display:flex; gap:6px; justify-content:center; margin-top:6px; }
-  .sw { position:relative; display:inline-block; width:26px; height:26px; border-radius:50%; border:1px solid var(--accent); padding:3px; }
-  .sw i { display:block; width:100%; height:100%; border-radius:50%; }
-  .sw.cur { padding:1px; border:3px double var(--accent); }
-  .sw.cur i { }
-  .sw.out { border-style:dashed; }
-  .sw.out::after { content:""; position:absolute; inset:0; border-radius:50%; background:
-      linear-gradient(to top right, transparent calc(50% - 1px), var(--accent) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
-      linear-gradient(to top right, transparent calc(50% - 3px), #fff calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)); }
-  .sw.big { width:38px; height:38px; }
-  .legend { display:flex; gap:22px; flex-wrap:wrap; align-items:center; margin:10px 0 4px; font-size:14px; }
-  .legend span { display:inline-flex; align-items:center; gap:8px; }
-  .pop { width:100%; max-width:300px; background:#fff; border:2px solid var(--accent-strong); border-radius:10px; padding:12px; font-size:13px; }
-  .pop .bar { display:flex; justify-content:space-between; font-weight:700; margin-bottom:8px; }
-  .pop .row { display:flex; gap:12px; }
-  .pop .img { width:84px; height:84px; border-radius:6px; flex:0 0 auto; }
-  .entry .row { display:flex; gap:8px; padding:6px 0; border-bottom:1px solid var(--row); }
-  .entry .row:last-child { border-bottom:none; }
-  .entry .k { width:34%; color:var(--muted); }
-  .src { font-size:13px; color:var(--muted); }
+  li { margin-bottom:10px; }
+  figure { margin:10px 0 6px; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--row); border-radius:8px; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:5px; }
+  figure img.narrow { max-width:420px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  .state { display:flex; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--row); }
+  .state:last-child { border-bottom:none; }
+  .state img { width:84px; height:84px; flex:0 0 auto; border:1px solid var(--row); border-radius:8px; background:var(--surface-alt); object-fit:none; }
+  .state p { margin:0; }
+  .state b { display:block; }
+  code { font-family:var(--font-mono); font-size:.92em; background:var(--surface-alt); padding:1px 5px; border-radius:4px; }
+  a { color:var(--accent); }
   footer { color:var(--muted); font-size:13px; padding:0 0 40px; }
-  @media (max-width:760px) { .glance { grid-template-columns:1fr 1fr; } .grid2 { grid-template-columns:1fr; } section { padding:20px 16px; } }
+  @media (max-width:760px) { .pair { grid-template-columns:1fr; } section { padding:20px 16px; } }
   @media print {
     @page { size: A4; margin: 14mm; }
     html, body { background:#fff !important; }
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .no-print { display:none !important; }
     header.masthead { padding:0 0 10px; background:none; }
-    .glance div, .mock, .note, tr, .pop { break-inside:avoid; page-break-inside:avoid; }
+    figure, tr, .state, li { break-inside:avoid; page-break-inside:avoid; }
+    figure img { max-height:88mm; width:auto; max-width:100%; }
     section { margin-bottom:14px; padding:16px 18px; }
     h2, h3 { break-after:avoid; }
     .wrap { max-width:none; padding:0; }
@@ -91,8 +72,8 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <h1>Color swatches: how they work</h1>
-        <p class="lead">Each color of a style is its own product. Swatches link them, so shoppers can move between colors without searching.</p>
+        <h1>Color swatches guide</h1>
+        <p class="lead">Each color of a style is its own product. Swatches link them.</p>
       </div>
       <button class="pdf no-print" type="button" onclick="window.print()">Save as PDF</button>
     </div>
@@ -101,187 +82,188 @@
 
 <main class="wrap">
 
-  <div class="glance" aria-label="At a glance">
-    <div><b>Shoppers</b><span>Press a swatch to see another color.</span></div>
-    <div><b>Store team</b><span>One job per new color: add it to its style's group.</span></div>
-    <div><b>Settings</b><span>One switch turns it all off.</span></div>
-    <div><b>Accessibility</b><span>Keyboard, screen reader and contrast are built in.</span></div>
-  </div>
-
   <section>
-    <h2>What shoppers see</h2>
-    <p class="sub">The same swatches appear on collection pages, search results, Recently viewed, the product page and quick view.</p>
+    <h2>Users</h2>
+    <p>Swatches appear on these pages:</p>
+    <ul>
+      <li><b>Collection pages</b></li>
+      <li><b>Search results</b></li>
+      <li><b>Featured collections</b></li>
+      <li><b>Product recommendations</b></li>
+      <li><b>Complementary products</b></li>
+      <li><b>Recently viewed</b></li>
+      <li><b>Product page</b></li>
+      <li><b>Quick view</b></li>
+    </ul>
 
-    <div class="legend" aria-label="Swatch states">
-      <span><i class="sw cur"><i style="background:#3b6fb6"></i></i> Selected color</span>
-      <span><i class="sw"><i style="background:#e79ab0"></i></i> Other color</span>
-      <span><i class="sw out"><i style="background:#f1d15a"></i></i> Sold out</span>
-    </div>
-    <p class="src">A sold-out swatch has a dashed ring and a diagonal line, and screen readers say "Sold Out".</p>
-
-    <h3>Collection pages, search results and Recently viewed</h3>
-    <p>Pressing a swatch swaps the card to that color. The page stays where it is.</p>
-    <div class="mock" aria-label="Mockup of a card changing color">
-      <span class="label">Mockup · pressing Pink</span>
-      <div class="flow">
-        <div class="card"><div class="img" style="background:#9db8dd"></div>Classic T-shirt, Blue
-          <div class="sws"><i class="sw cur"><i style="background:#3b6fb6"></i></i><i class="sw"><i style="background:#e79ab0"></i></i><i class="sw"><i style="background:#f1d15a"></i></i></div></div>
-        <div class="arrow">press Pink<br>&rarr;</div>
-        <div class="card"><div class="img" style="background:#f2c4d0"></div>Classic T-shirt, Pink
-          <div class="sws"><i class="sw"><i style="background:#3b6fb6"></i></i><i class="sw cur"><i style="background:#e79ab0"></i></i><i class="sw"><i style="background:#f1d15a"></i></i></div></div>
-      </div>
-    </div>
+    <h3>Collection pages, search results, featured collections, recommendations, complementary products and Recently viewed</h3>
+    <p>These pages show product cards. Pressing a swatch swaps the card to that color, and the page stays where it is. If a color fails to load, a short message is shown.</p>
+    <figure>
+      <img src="img/collection.png" alt="Collection page with three product cards. Each card has a row of three round swatches under the price.">
+      <figcaption>Collection page</figcaption>
+    </figure>
+    <figure>
+      <img src="img/search.png" alt="Search results page with three product cards, each with a row of round swatches.">
+      <figcaption>Search results</figcaption>
+    </figure>
+    <figure>
+      <img src="img/recently-viewed.png" alt="Recently viewed row with product cards. Cards that belong to a style show swatches.">
+      <figcaption>Recently viewed</figcaption>
+    </figure>
 
     <h3>Product page</h3>
-    <p>The color name is written out, like "Color: Blue". Pressing another swatch opens that color's page. The chosen size and width carry across.</p>
+    <p>The color name is written out, like "Color: Grey". Pressing another swatch opens that color's page. The chosen size and width carry across.</p>
+    <figure>
+      <img class="narrow" src="img/product-page.png" alt="Product page with the text Color: Grey and three round swatches under the price.">
+      <figcaption>Product page</figcaption>
+    </figure>
 
     <h3>Quick view</h3>
-    <p>The pop-up stays open. Pressing a swatch changes its contents to the new color, and the size carries across.</p>
-    <div class="mock" aria-label="Mockup of quick view">
-      <span class="label">Mockup · quick view</span>
-      <div class="pop">
-        <div class="bar"><span>Classic T-shirt, Blue</span><span aria-hidden="true">&times;</span></div>
-        <div class="row">
-          <div class="img" style="background:#9db8dd"></div>
-          <div>Color: <b>Blue</b>
-            <div class="sws" style="justify-content:flex-start"><i class="sw big cur"><i style="background:#3b6fb6"></i></i><i class="sw big"><i style="background:#e79ab0"></i></i><i class="sw big"><i style="background:#f1d15a"></i></i></div>
-            <div style="margin-top:8px">Size: M</div></div>
-        </div>
-      </div>
+    <p>The pop-up stays open. Pressing a swatch changes its contents to the new color, and the chosen size carries across.</p>
+    <figure>
+      <img src="img/quick-view.png" alt="Quick view pop-up showing a product with the text Color: White / Green and three round swatches.">
+      <figcaption>Quick view</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>How swatches look</h2>
+    <div class="state">
+      <img src="img/state-selected.png" alt="A swatch with a double ring.">
+      <p><b>Selected color</b>A double ring marks the color being shown. Screen readers say "Selected".</p>
+    </div>
+    <div class="state">
+      <img src="img/state-other.png" alt="A swatch with a single ring.">
+      <p><b>Other color</b>A single ring. Pressing it shows that color.</p>
+    </div>
+    <div class="state">
+      <img src="img/state-soldout.png" alt="A swatch with a dashed ring and a diagonal line.">
+      <p><b>Sold out</b>A dashed ring and a diagonal line. Screen readers say "Sold Out" after the name. The color can still be opened.</p>
     </div>
   </section>
 
   <section>
-    <h2>What the store team does</h2>
-    <p class="sub">The links come from a Product group. Each style has one.</p>
+    <h2>Admins</h2>
+    <p class="sub">The links come from a Product group. Each style has one group that lists its color products.</p>
 
-    <div class="grid2">
-      <div>
-        <h3>Add a new color to a style</h3>
-        <ol>
-          <li>Create the product as usual, named like the others.</li>
-          <li>Give it a <b>Color</b> option with one value.</li>
-          <li>Set it to <b>Active</b>.</li>
-          <li>Open <b>Content &rarr; Metaobjects &rarr; Product group</b> and the style's entry.</li>
-          <li>Add the product to <b>Products</b>. Save.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Add a new style</h3>
-        <ol>
-          <li>Create the color products as above.</li>
-          <li>Go to <b>Content &rarr; Metaobjects &rarr; Product group &rarr; Add entry</b>.</li>
-          <li>Name it after the style.</li>
-          <li>Add every color of the style to <b>Products</b>. Save.</li>
-        </ol>
-      </div>
-    </div>
+    <h3>How to add a new color to a style</h3>
+    <ol>
+      <li>Create the product as usual, named like the others. Give it a <b>Color</b> option with one value, like "Grey".
+        <figure><img src="img/admin-product-options.png" alt="Variants section of a product with Color, Width and Size options."><figcaption>Product page in the admin, Variants</figcaption></figure></li>
+      <li>Under <b>Category metafields</b>, pick the color in <b>Color</b>.
+        <figure><img src="img/admin-product-color.png" alt="Category metafields with Color set to Grey."><figcaption>Category metafields</figcaption></figure></li>
+      <li>Set the product to <b>Active</b>.</li>
+      <li>Open <b>Content → Metaobjects → Product group</b>, then the style's entry.
+        <figure><img src="img/admin-group-list.png" alt="List of Product group entries, one per style."><figcaption>Product group entries</figcaption></figure></li>
+      <li>Add the product to <b>Products</b>, then save.
+        <figure><img src="img/admin-group-entry.png" alt="A Product group entry named Mojo listing three products."><figcaption>A Product group entry</figcaption></figure></li>
+    </ol>
 
-    <div class="mock entry" aria-label="Mockup of a Product group entry" style="max-width:420px">
-      <span class="label">Mockup · a Product group entry</span>
-      <div class="row"><span class="k">Name</span><span>Classic T-shirt</span></div>
-      <div class="row"><span class="k">Products</span><span>Classic T-shirt, Blue<br>Classic T-shirt, Pink<br>Classic T-shirt, Yellow</span></div>
-    </div>
+    <h3>How to add a new style</h3>
+    <ol>
+      <li>Create the color products, as in steps 1 to 3 above.</li>
+      <li>Go to <b>Content → Metaobjects → Product group</b> and press <b>Add entry</b>.</li>
+      <li>Name it after the style, add every color to <b>Products</b>, then save.</li>
+    </ol>
 
-    <div class="note"><b>Step 5 is the one people forget.</b> A color left out of the group gets no swatches, and the other colors do not show it.</div>
+    <h3>How to remove a color</h3>
+    <p>Take the product out of the group's <b>Products</b>. A product set to <b>Draft</b> or <b>Archived</b> drops out by itself. A product set to <b>Unlisted</b> still shows, so it has to be removed from the group.</p>
 
-    <h3>Remove a color</h3>
-    <p>Take the product out of the group's <b>Products</b>. Or set the product to <b>Draft</b> or <b>Archived</b>, and it drops out by itself. A product set to <b>Unlisted</b> still shows, so remove it from the group.</p>
-  </section>
+    <h3>How to update colors</h3>
+    <p>Each color has one shared entry, so editing it changes every product that uses the color.</p>
+    <table>
+      <tr><th>To change</th><th>Edit</th></tr>
+      <tr><th>The dot for a color, everywhere</th><td>The color's entry in Content → Metaobjects → Color</td></tr>
+      <tr><th>The filter's picture</th><td>A file in Content → Files</td></tr>
+      <tr><th>One product's color</th><td>The product's Color under Category metafields</td></tr>
+    </table>
 
-  <section>
-    <h2>If swatches do not show</h2>
+    <h3>How to change the hex of a color</h3>
+    <ol>
+      <li>Open <b>Content → Metaobjects → Color</b>.
+        <figure><img src="img/admin-color-list.png" alt="List of Color entries with their hex values."><figcaption>Color entries</figcaption></figure></li>
+      <li>Open the color, for example Hydrangea, and change <b>Color</b> to the new hex.
+        <figure><img src="img/admin-color-entry.png" alt="Color entry with Label, Color, Image, Base color and Base pattern fields."><figcaption>A Color entry</figcaption></figure></li>
+      <li>Save. Allow a minute for the storefront to refresh.</li>
+    </ol>
+    <p class="sub">A picture in Files with the same name wins over the hex.</p>
+
+    <h3>How to use a picture on a color</h3>
+    <ol>
+      <li>Open the color's entry, as above.</li>
+      <li>Upload a square image, at least 100 by 100 px, in <b>Image</b>, then save.</li>
+    </ol>
+
+    <h3>How to replace a Files picture</h3>
+    <ol>
+      <li>Open <b>Content → Files</b> and delete the old file.
+        <figure><img src="img/admin-files.jpg" alt="Files page header with the search field and the Files upload button."><figcaption>Content → Files</figcaption></figure></li>
+      <li>Upload the new one with the exact same name: lowercase, hyphens, PNG. "Island Reef" is <code>island-reef.png</code>.</li>
+    </ol>
+
+    <h3>How to add a new color</h3>
+    <ol>
+      <li>In <b>Content → Metaobjects → Color</b>, press <b>Add entry</b>.</li>
+      <li>Fill in the name, base color and hex, then save.</li>
+      <li>On the product, pick it under <b>Category metafields → Color</b>.</li>
+    </ol>
+
+    <h3>How to change the color of one product only</h3>
+    <p>The shared entry stays as it is. A new entry is created, such as "Hydrangea Light", and picked on that product.</p>
+
+    <h3>How to check the result</h3>
+    <p>Open a collection page that shows the product. In <b>Custom color or picture</b> mode the swatch matches the new color. In <b>Product photo</b> mode swatches always show the photo, so a new hex does not appear there.</p>
+
+    <h3>How to fix swatches that do not show</h3>
     <table>
       <tr><th>Check</th><th>Fix</th></tr>
       <tr><th>Is the product in a group?</th><td>Add it to the style's Product group.</td></tr>
       <tr><th>Does the group have two or more products?</th><td>With one product, no swatches show. Add the missing colors.</td></tr>
       <tr><th>Is the product Active?</th><td>Draft and archived products never show.</td></tr>
-      <tr><th>Is the setting on?</th><td>Theme editor &rarr; Theme settings &rarr; Sibling swatches &rarr; Show sibling color swatches.</td></tr>
-      <tr><th>Is the product in two groups?</th><td>The theme uses the first it finds. Keep each product in one group.</td></tr>
+      <tr><th>Is the setting on?</th><td>Theme editor → Theme settings → Sibling swatches → Show sibling color swatches.</td></tr>
+      <tr><th>Is the product in two groups?</th><td>The theme uses the first it finds. Each product belongs in one group.</td></tr>
     </table>
   </section>
 
   <section>
     <h2>Settings</h2>
-    <p class="sub">Theme editor &rarr; Theme settings &rarr; Sibling swatches.</p>
-    <table>
-      <tr><th>Show sibling color swatches</th><td>The master switch. Off removes the feature and the theme goes back to how it was. If the store moves to a linking app, turn this off and the app on.</td></tr>
-      <tr><th>Swatch look</th><td><b>Product photo</b> (the starting choice) gives every swatch a crop of that product's photo and needs no setup. <b>Custom color or picture</b> uses, in order: a picture on the color, a picture in Files named after the color, the hex on the color, a plain dot for a simple name like Grey or Navy, and then the product photo.</td></tr>
-      <tr><th>Text labels</th><td>The words read out to screen readers: "Colors for", "Selected", "Showing" and the message if a color fails to load.</td></tr>
-    </table>
-    <h3>Swatches and the color filter</h3>
-    <p>The Color filter in the collection sidebar is separate from these swatches. It takes its colors from a picture in <b>Content &rarr; Files</b> named after the color, like <code>white-green.png</code>, or from the color's name (Grey, Navy). If neither works, it shows an empty circle.</p>
-    <table>
-      <tr><th>Swatch look</th><th>What it means for the filter</th></tr>
-      <tr><th>Product photo</th><td>The swatches use product photos, so they can look different from the filter's circles. This is normal.</td></tr>
-      <tr><th>Custom color or picture</th><td>The swatches use the same Files picture as the filter, so both match.</td></tr>
-    </table>
-    <div class="note"><b>To make the filter and the swatches match:</b> upload a square picture (at least 100 by 100 px) to Content &rarr; Files, name it after the color in lowercase with hyphens as a PNG ("White / Green" becomes <code>white-green.png</code>), and set Swatch look to Custom color or picture.</div>
-    <p class="src">Colors have their own entries under Content &rarr; Metaobjects &rarr; Color. The swatches read them. The filter does not.</p>
-  </section>
+    <p class="sub">Theme editor → Theme settings → Sibling swatches.</p>
+    <figure>
+      <img class="narrow" src="img/admin-settings.png" alt="Sibling swatches settings with the Show sibling color swatches switch and the Swatch look menu.">
+      <figcaption>Sibling swatches settings</figcaption>
+    </figure>
 
-  <section>
-    <h2>Update colors</h2>
-    <p class="sub">Each color has one shared entry. Editing it changes every product that uses the color.</p>
+    <h3>Show sibling color swatches</h3>
+    <p>The master switch. Off removes the feature and the theme goes back to how it was before. If the store moves to a linking app later, this is turned off and the app is turned on.</p>
 
-    <table>
-      <tr><th>To change</th><th>Edit</th></tr>
-      <tr><th>The dot for a color, everywhere</th><td>The color's entry: Content &rarr; Metaobjects &rarr; Color</td></tr>
-      <tr><th>The filter's picture</th><td>A file in Content &rarr; Files</td></tr>
-      <tr><th>One product's color</th><td>The product's Color option</td></tr>
-    </table>
-
-    <div class="grid2">
-      <div>
-        <h3>Change a color's hex</h3>
-        <ol>
-          <li>Open <b>Content &rarr; Metaobjects &rarr; Color</b>.</li>
-          <li>Open the color, for example Hydrangea.</li>
-          <li>Change <b>Color</b> to the new hex.</li>
-          <li>Save. Allow a minute for the storefront to refresh.</li>
-        </ol>
-        <p class="src">A picture in Files with the same name wins over the hex.</p>
-      </div>
-      <div>
-        <h3>Use a picture on a color</h3>
-        <ol>
-          <li>Open the color's entry.</li>
-          <li>Upload a square image (at least 100 by 100 px) in <b>Image</b>.</li>
-          <li>Save.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Replace a Files picture</h3>
-        <ol>
-          <li>Open <b>Content &rarr; Files</b>.</li>
-          <li>Delete the old file.</li>
-          <li>Upload the new one with the exact same name, like <code>island-reef.png</code>.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Add a new color</h3>
-        <ol>
-          <li>In Color, press <b>Add entry</b>.</li>
-          <li>Fill in the name, base color and hex. Save.</li>
-          <li>On the product, pick it in the <b>Color</b> option.</li>
-        </ol>
-      </div>
+    <h3>Swatch look</h3>
+    <p><b>Product photo</b> gives every swatch a crop of that product's photo. It needs no setup, and it is the starting choice.</p>
+    <p><b>Custom color or picture</b> picks the first of these that exists: a picture on the color's entry, a picture in Files named after the color, the hex on the color's entry, a plain dot for a simple name like Grey or Navy, and then the product photo.</p>
+    <div class="pair">
+      <figure><img src="img/look-photo.png" alt="Three swatches showing crops of product photos."><figcaption>Product photo</figcaption></figure>
+      <figure><img src="img/look-custom.png" alt="Three swatches showing a blue dot, a grey dot and a white and green picture."><figcaption>Custom color or picture</figcaption></figure>
     </div>
 
-    <div class="note"><b>Changing one product only?</b> Do not edit the shared entry. Create a new entry, such as "Hydrangea Light", and pick it on that product.</div>
-    <p class="src">Check the result on a collection page. In Product photo mode the swatches always show the photo, so a new hex will not appear there.</p>
-  </section>
+    <h3>Swatches and the color filter</h3>
+    <p>The Color filter in the collection sidebar is separate from these swatches. It takes its colors from a picture in <b>Content → Files</b> named after the color, like <code>white-green.png</code>, or from the color's name. If neither works, it shows an empty circle.</p>
+    <p>In <b>Product photo</b> mode the swatches can look different from the filter's circles. This is normal. To make both match, a square picture (at least 100 by 100 px) is uploaded to Files under the color's name, and Swatch look is set to Custom color or picture.</p>
 
-  <section>
-    <h2>Built for accessibility</h2>
+    <h3>How to change the wording read to screen readers</h3>
+    <p>Four short texts are read out or shown by the swatches. They live in the theme's content, not in the settings. Open the three dots in the theme editor and choose <b>Edit default theme content</b>, then the <b>Sibling swatches</b> tab.</p>
+    <figure>
+      <img src="img/admin-more-menu.png" alt="Theme editor menu with Edit default theme content in the list.">
+      <figcaption>Theme editor menu</figcaption>
+    </figure>
+    <figure>
+      <img src="img/admin-theme-content.png" alt="Theme content, Sibling swatches tab, with four text fields.">
+      <figcaption>Sibling swatches tab</figcaption>
+    </figure>
     <ul>
-      <li><b>Keyboard.</b> Every swatch can be reached with Tab and shows a visible ring.</li>
-      <li><b>Screen readers.</b> Each row is a list named "Colors for" the style. Each swatch is named after its product. Sold-out colors say "Sold Out". A color change is announced.</li>
-      <li><b>Never color alone.</b> The selected color has a double ring. A sold-out color has a dashed ring and a diagonal line.</li>
-      <li><b>Size and contrast.</b> Swatches are 30 px on cards and 44 px on the product page. The ring contrast is above 6 to 1.</li>
-      <li><b>Motion.</b> Swaps do not fade or slide.</li>
+      <li><b>Colors for</b> is read before the list, as in "Colors for Mojo".</li>
+      <li><b>Selected</b> is read for the color being shown.</li>
+      <li><b>Showing</b> is read after a card changes color.</li>
+      <li><b>Error</b> is shown and read if a color fails to load.</li>
     </ul>
-    <p>An automated scan against WCAG 2.2 AA rules found no issues in the swatches on collection pages, product pages, quick view and Recently viewed. Screen reader and phone checks are part of the sign-off before launch.</p>
   </section>
 
   <section>
