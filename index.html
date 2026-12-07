@@ -40,6 +40,8 @@
   figure { margin:10px 0 6px; }
   figure img { display:block; max-width:100%; height:auto; border:1px solid var(--row); border-radius:8px; }
   figcaption { font-size:13px; color:var(--muted); margin-top:5px; }
+  ul.pages { columns:2; column-gap:32px; margin:0 0 14px; }
+  ul.pages li { margin-bottom:4px; break-inside:avoid; }
   figure img.narrow { max-width:420px; }
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
   .state { display:flex; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--row); }
@@ -85,8 +87,8 @@
   <section>
     <h2>Where swatches appear</h2>
     <h3>Product cards</h3>
-    <p>These pages show product cards, and each card has swatches:</p>
-    <ul>
+    <p>These pages show product cards, and each card has swatches. Pressing a swatch swaps the card to that color.</p>
+    <ul class="pages">
       <li>Collection pages</li>
       <li>Search results</li>
       <li>Featured collections</li>
@@ -94,7 +96,6 @@
       <li>Complementary products</li>
       <li>Recently viewed</li>
     </ul>
-    <p>Pressing a swatch swaps the card to that color.</p>
     <figure>
       <img src="img/collection.png" alt="Collection page with three product cards. Each card has a row of three round swatches under the price.">
     <figcaption>Collection page</figcaption>
