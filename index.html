@@ -167,6 +167,39 @@
     <h3>How to remove a color</h3>
     <p>Take the product out of the group's <b>Products</b>. A product set to <b>Draft</b> or <b>Archived</b> drops out by itself. A product set to <b>Unlisted</b> still shows, so it has to be removed from the group.</p>
 
+    <div class="note">A product that is not in a group, or is the only product in its group, shows no swatches on its product card.</div>
+
+    <h3>How to fix swatches that do not show</h3>
+    <table>
+      <tr><th>Check</th><th>Fix</th></tr>
+      <tr><th>Is the product in a group?</th><td>Add it to its Product group.</td></tr>
+      <tr><th>Does the group have two or more products?</th><td>With one product, no swatches show. Add the missing colors.</td></tr>
+      <tr><th>Is the product Active?</th><td>Draft and archived products never show.</td></tr>
+      <tr><th>Is the setting on?</th><td>Theme editor → Theme settings → Sibling swatches → Show sibling color swatches.</td></tr>
+      <tr><th>Is the product in two groups?</th><td>The theme uses the first it finds. Each product belongs in one group.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <p class="sub">Theme editor → Theme settings → Sibling swatches.</p>
+    <figure>
+      <img class="narrow" style="max-width:300px" src="img/admin-settings.png" alt="Sibling swatches settings with the Show sibling color swatches switch and the Swatch look menu.">
+    </figure>
+
+    <h3>Show sibling color swatches</h3>
+    <p>The master switch. Off removes the feature and the theme goes back to how it was before.</p>
+
+    <h3>Swatch look</h3>
+    <div class="state wide">
+      <img src="img/look-photo.png" alt="Three swatches showing crops of product photos.">
+      <p><b>Product photo</b>Every swatch is a crop of that product's photo. It needs no setup, and it is the starting choice.</p>
+    </div>
+    <div class="state wide">
+      <img src="img/look-custom.png" alt="Three swatches showing a blue dot, a grey dot and a white and green picture.">
+      <p><b>Custom color or picture</b>Uses the picture or hex set for the color, or the product photo if there is none.</p>
+    </div>
+
     <h3>How to update colors</h3>
     <p>Each color has one shared entry, so editing it changes every product that uses the color.</p>
     <table>
@@ -205,39 +238,6 @@
       <li>Fill in the name, base color and hex, then save.</li>
       <li>On the product, pick it under <b>Category metafields → Color</b>.</li>
     </ol>
-
-    <div class="note">A product that is not in a group, or is the only product in its group, shows no swatches on its product card.</div>
-
-    <h3>How to fix swatches that do not show</h3>
-    <table>
-      <tr><th>Check</th><th>Fix</th></tr>
-      <tr><th>Is the product in a group?</th><td>Add it to its Product group.</td></tr>
-      <tr><th>Does the group have two or more products?</th><td>With one product, no swatches show. Add the missing colors.</td></tr>
-      <tr><th>Is the product Active?</th><td>Draft and archived products never show.</td></tr>
-      <tr><th>Is the setting on?</th><td>Theme editor → Theme settings → Sibling swatches → Show sibling color swatches.</td></tr>
-      <tr><th>Is the product in two groups?</th><td>The theme uses the first it finds. Each product belongs in one group.</td></tr>
-    </table>
-  </section>
-
-  <section>
-    <h2>Settings</h2>
-    <p class="sub">Theme editor → Theme settings → Sibling swatches.</p>
-    <figure>
-      <img class="narrow" style="max-width:300px" src="img/admin-settings.png" alt="Sibling swatches settings with the Show sibling color swatches switch and the Swatch look menu.">
-    </figure>
-
-    <h3>Show sibling color swatches</h3>
-    <p>The master switch. Off removes the feature and the theme goes back to how it was before.</p>
-
-    <h3>Swatch look</h3>
-    <div class="state wide">
-      <img src="img/look-photo.png" alt="Three swatches showing crops of product photos.">
-      <p><b>Product photo</b>Every swatch is a crop of that product's photo. It needs no setup, and it is the starting choice.</p>
-    </div>
-    <div class="state wide">
-      <img src="img/look-custom.png" alt="Three swatches showing a blue dot, a grey dot and a white and green picture.">
-      <p><b>Custom color or picture</b>The first of these that exists is used: a picture on the color's entry, a picture in Files named after the color, the hex on the color's entry, a plain dot for a simple name like Grey or Navy, and then the product photo.</p>
-    </div>
   </section>
 
   <section>
