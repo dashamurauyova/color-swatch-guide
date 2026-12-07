@@ -84,41 +84,33 @@
 
   <section>
     <h2>Where swatches appear</h2>
-    <p>Swatches appear on these pages:</p>
+    <h3>Product cards</h3>
     <ul>
-      <li><b>Collection pages</b></li>
-      <li><b>Search results</b></li>
-      <li><b>Featured collections</b></li>
-      <li><b>Product recommendations</b></li>
-      <li><b>Complementary products</b></li>
-      <li><b>Recently viewed</b></li>
-      <li><b>Product page</b></li>
-      <li><b>Quick view</b></li>
+      <li>Collection pages</li>
+      <li>Search results</li>
+      <li>Featured collections</li>
+      <li>Product recommendations</li>
+      <li>Complementary products</li>
+      <li>Recently viewed</li>
     </ul>
-
-    <h3>Collection pages, search results, featured collections, recommendations, complementary products and Recently viewed</h3>
-    <p>These pages show product cards. Pressing a swatch swaps the card to that color.</p>
+    <p>Pressing a swatch swaps the card to that color.</p>
     <figure>
       <img src="img/collection.png" alt="Collection page with three product cards. Each card has a row of three round swatches under the price.">
-      <figcaption>Collection page</figcaption>
     </figure>
     <figure>
       <img src="img/recently-viewed.png" alt="Recently viewed row with product cards. Cards that belong to a style show swatches.">
-      <figcaption>Recently viewed</figcaption>
     </figure>
 
     <h3>Product page</h3>
     <p>The color name is written out, like "Color: Grey". Pressing another swatch opens that color's page. The chosen size and width carry across.</p>
     <figure>
       <img src="img/product-page.png" alt="Product page for Mojo (Navy) with the image gallery, the swatches and size 10 selected.">
-      <figcaption>Size 10 was chosen on Grey and is still selected after pressing Navy</figcaption>
     </figure>
 
     <h3>Quick view</h3>
     <p>The pop-up stays open. Pressing a swatch changes its contents to the new color, and the chosen size carries across.</p>
     <figure>
       <img src="img/quick-view.png" alt="Quick view pop-up for Mojo (Navy) with the image gallery, the swatches and size 10 selected.">
-      <figcaption>Size 10 was chosen on Grey and is still selected after pressing Navy</figcaption>
     </figure>
   </section>
 
@@ -145,14 +137,14 @@
     <h3>How to add a new color to a style</h3>
     <ol>
       <li>Create the product as usual, named like the others. Give it a <b>Color</b> option with one value, like "Grey".
-        <figure><img src="img/admin-product-options.png" alt="Variants section of a product with Color, Width and Size options."><figcaption>Product page in the admin, Variants</figcaption></figure></li>
+        <figure><img src="img/admin-product-options.png" alt="Variants section of a product with Color, Width and Size options."></figure></li>
       <li>Under <b>Category metafields</b>, pick the color in <b>Color</b>.
-        <figure><img src="img/admin-product-color.png" alt="Category metafields with Color set to Grey."><figcaption>Category metafields</figcaption></figure></li>
+        <figure><img src="img/admin-product-color.png" alt="Category metafields with Color set to Grey."></figure></li>
       <li>Set the product to <b>Active</b>.</li>
       <li>Open <b>Content → Metaobjects → Product group</b>, then the style's entry.
-        <figure><img src="img/admin-group-list.png" alt="List of Product group entries, one per style."><figcaption>Product group entries</figcaption></figure></li>
+        <figure><img src="img/admin-group-list.png" alt="List of Product group entries, one per style."></figure></li>
       <li>Add the product to <b>Products</b>, then save.
-        <figure><img src="img/admin-group-entry.png" alt="A Product group entry named Mojo listing three products."><figcaption>A Product group entry</figcaption></figure></li>
+        <figure><img src="img/admin-group-entry.png" alt="A Product group entry named Mojo listing three products."></figure></li>
     </ol>
 
     <h3>How to add a new style</h3>
@@ -177,9 +169,9 @@
     <h3>How to change the hex of a color</h3>
     <ol>
       <li>Open <b>Content → Metaobjects → Color</b>.
-        <figure><img src="img/admin-color-list.png" alt="List of Color entries with their hex values."><figcaption>Color entries</figcaption></figure></li>
+        <figure><img src="img/admin-color-list.png" alt="List of Color entries with their hex values."></figure></li>
       <li>Open the color, for example Hydrangea, and change <b>Color</b> to the new hex.
-        <figure><img src="img/admin-color-entry.png" alt="Color entry with Label, Color, Image, Base color and Base pattern fields."><figcaption>A Color entry</figcaption></figure></li>
+        <figure><img src="img/admin-color-entry.png" alt="Color entry with Label, Color, Image, Base color and Base pattern fields."></figure></li>
       <li>Save. Allow a minute for the storefront to refresh.</li>
     </ol>
     <p class="sub">A picture in Files with the same name wins over the hex.</p>
@@ -193,7 +185,7 @@
     <h3>How to replace a Files picture</h3>
     <ol>
       <li>Open <b>Content → Files</b> and delete the old file.
-        <figure><img src="img/admin-files.jpg" alt="Files page header with the search field and the Files upload button."><figcaption>Content → Files</figcaption></figure></li>
+        <figure><img src="img/admin-files.jpg" alt="Files page header with the search field and the Files upload button."></figure></li>
       <li>Upload the new one with the exact same name: lowercase, hyphens, PNG. "Island Reef" is <code>island-reef.png</code>.</li>
     </ol>
 
@@ -226,7 +218,6 @@
     <p class="sub">Theme editor → Theme settings → Sibling swatches.</p>
     <figure>
       <img class="narrow" src="img/admin-settings.png" alt="Sibling swatches settings with the Show sibling color swatches switch and the Swatch look menu.">
-      <figcaption>Sibling swatches settings</figcaption>
     </figure>
 
     <h3>Show sibling color swatches</h3>
@@ -236,8 +227,8 @@
     <p><b>Product photo</b> gives every swatch a crop of that product's photo. It needs no setup, and it is the starting choice.</p>
     <p><b>Custom color or picture</b> picks the first of these that exists: a picture on the color's entry, a picture in Files named after the color, the hex on the color's entry, a plain dot for a simple name like Grey or Navy, and then the product photo.</p>
     <div class="pair">
-      <figure><img src="img/look-photo.png" alt="Three swatches showing crops of product photos."><figcaption>Product photo</figcaption></figure>
-      <figure><img src="img/look-custom.png" alt="Three swatches showing a blue dot, a grey dot and a white and green picture."><figcaption>Custom color or picture</figcaption></figure>
+      <figure><img src="img/look-photo.png" alt="Three swatches showing crops of product photos."></figure>
+      <figure><img src="img/look-custom.png" alt="Three swatches showing a blue dot, a grey dot and a white and green picture."></figure>
     </div>
 
     <h3>Swatches and the color filter</h3>
@@ -248,11 +239,9 @@
     <p>Four short texts are read out or shown by the swatches. They live in the theme's content, not in the settings. Open the three dots in the theme editor and choose <b>Edit default theme content</b>, then the <b>Sibling swatches</b> tab.</p>
     <figure>
       <img src="img/admin-more-menu.png" alt="Theme editor menu with Edit default theme content in the list.">
-      <figcaption>Theme editor menu</figcaption>
     </figure>
     <figure>
       <img src="img/admin-theme-content.png" alt="Theme content, Sibling swatches tab, with four text fields.">
-      <figcaption>Sibling swatches tab</figcaption>
     </figure>
     <ul>
       <li><b>Colors for</b> is read before the list, as in "Colors for Mojo".</li>
